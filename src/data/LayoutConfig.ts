@@ -1,37 +1,35 @@
 import { ObsidianConfig as ObsCfg, systemAccentColor } from "frida-java-menu";
 
-import { I18n } from "../i18n/I18n";
-
 export const ObsidianConfig: ObsCfg = {
     color: {
-        primaryText: "#FFFFFF",
-        secondaryText: "#FFFFFF",
-        buttonBg: systemAccentColor("#326647"),
-        layoutBg: "#1C1C1C",
-        collapseBg: "#3B3B3B",
-        categoryBg: "#296368",
-        menu: "#0D0D0D",
-        tabFocusedBg: "#454545",
-        tabUnfocusedBg: "#3E3E3E",
-        hideFg: "#55514F",
-        closeFg: "#751616"
+        primaryText: "#000000", // Siyah yazı
+        secondaryText: "#333333", // Koyu gri
+        buttonBg: "#F0F0F0", // Butonlar açık gri
+        layoutBg: "#FFFFFF", // Beyaz arka plan
+        collapseBg: "#E0E0E0",
+        categoryBg: "#000000", // Kategoriler siyah
+        menu: "#F9F9F9", 
+        tabFocusedBg: "#000000", // Seçili sekme siyah
+        tabUnfocusedBg: "#CCCCCC", 
+        hideFg: "#FF0000",
+        closeFg: "#FF0000"
     },
     menu: {
-        width: 350,
-        height: 200,
-        x: 100,
+        width: 400, 
+        height: 350, 
+        x: 100, 
         y: 100,
-        cornerRadius: 45
+        cornerRadius: 15 
     },
     icon: {
-        size: 50,
-        alpha: 1
+        size: 60, 
+        alpha: 1 
     },
     strings: {
-        noOverlayPermission: I18n.t("menu.toasts.no_overlay_permission"),
-        hide: I18n.t("menu.toasts.hide_button"),
-        close: I18n.t("menu.toasts.close_button"),
-        hideCallback: I18n.t("menu.toasts.hide_callback"),
-        killCallback: I18n.t("menu.toasts.kill_callback")
+        noOverlayPermission: "Ekranin uzerinde gosterme izni verilmedi!",
+        hide: "Gizle",     // Hide yerine Gizle
+        close: "Kapat",    // Close yerine Kapat
+        hideCallback: "Menu gizlendi.",
+        killCallback: "Oyun kapatildi."
     }
 } as const;
