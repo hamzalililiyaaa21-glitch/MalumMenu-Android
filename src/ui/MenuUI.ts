@@ -1,12 +1,7 @@
 import Java from "frida-java-bridge";
-
 import { add, CENTER, ObsidianLayout, waitForInit, Composer } from "frida-java-menu";
-
 import { Constants } from "../data/Constants";
 import { ObsidianConfig } from "../data/LayoutConfig";
-
-import { I18n } from "../i18n/I18n";
-
 import { Logger } from "../logger/Logger";
 
 import { DebugTab } from "./tabs/DebugTab";
@@ -21,7 +16,6 @@ import { OtherTab } from "./tabs/OtherTab";
 
 export class MenuUI {
     private static readonly tag = "MenuUI";
-
     static layout: ObsidianLayout;
 
     static init(): void {
@@ -35,12 +29,15 @@ export class MenuUI {
 
     private static build(): void {
         MenuUI.layout = new ObsidianLayout(ObsidianConfig);
-
-        const title = I18n.t("menu.info.title");
-        const desc = I18n.t("menu.info.desc", Constants.VERSION, Il2Cpp.application.version!);
-
+        
+        // MENÜ İSMİ VE ALT YAZISI
+        const title = "Mobilclub"; 
+        const desc = "MobilMenü";
+        
         const composer = new Composer(title, desc, MenuUI.layout);
-        composer.icon(Constants.MOD_MENU_ICON_URL, "Web");
+        
+        // MENÜ LOGOSU
+        composer.icon("https://i.hizliresim.com/2cqr1mat.png", "Web");
 
         DebugTab.draw(MenuUI.layout);
         MovementTab.draw(MenuUI.layout);
@@ -55,12 +52,5 @@ export class MenuUI {
         composer.show();
     }
 
-    /** Adds center text in menu */
-    static addCenterText(text: string): void {
-        if (MenuUI.layout) {
-            const textToAdd = MenuUI.layout.textView(text);
-            textToAdd.gravity = CENTER;
-            add(textToAdd);
-        }
-    }
+    static addCenterText(text: string): void {}
 }
