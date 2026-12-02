@@ -1,26 +1,37 @@
-import { ObsidianLayout, add, toast, CENTER } from "frida-java-menu";
+import { ObsidianLayout, add, CENTER } from "frida-java-menu";
+import { State } from "../../data/State";
+import { ModuleManager } from "../../core/ModuleManager";
+import { PlayerModule } from "../../modules/Player";
+import { UnityUtils } from "../../utils/UnityUtils";
 
-import { I18n } from "../../i18n/I18n";
-import { JavaUtils } from "../../utils/JavaUtils";
-import { Constants } from "../../data/Constants";
-
-export class OtherTab {
+export class ESPTab {
     static draw(layout: ObsidianLayout) {
-        const other = layout.textView(I18n.t("menu.tabs.other"));
-        other.gravity = CENTER;
-        add(other);
+        const esp = layout.textView("Görsel Ayarlar");
+        esp.gravity = CENTER;
+        add(esp);
+
+        add(layout.toggle("Gölge Engelle", (state: boolean) => { State.noShadows = state; }));
 
         add(
-            layout.radioGroup(I18n.t("menu.other.language"), I18n.getLocalisedLanguages(), (index: number) => {
-                const selectedLocale = I18n.supportedLocales[index];
-                I18n.changeLocale(selectedLocale);
-                toast(I18n.t("menu.toasts.on_locale_changed", I18n.getLocalisedLanguages()[index]), 0);
-            })
+            layout.seekbar(
+                "Yakınlaştırma Ayarı (0 - 100)",
+                100, 
+                0,   
+                UnityUtils.run((value: number) => {
+                    State.zoom = value;
+                    ModuleManager.get(PlayerModule)?.changeZoom();
+                })
+            )
         );
 
-        add(layout.button(I18n.t("menu.other.github_url"), () => JavaUtils.openURL(Constants.GITHUB_URL)));
-        add(layout.button(I18n.t("menu.other.discord_url"), () => JavaUtils.openURL(Constants.DISCORD_URL)));
-        add(layout.button(I18n.t("menu.other.malummenu_url"), () => JavaUtils.openURL(Constants.MALUMMENU_URL)));
-        add(layout.button(I18n.t("menu.other.changelog"), () => JavaUtils.openURL(Constants.GITHUB_CHANGELOG_URL)));
+        add(
+            layout.toggle(
+                "Özel Yakınlaştırma",
+                UnityUtils.run((state: boolean) => {
+                    State.customZoom = state;
+                    ModuleManager.get(PlayerModule)?.changeZoom();
+                })
+            )
+        );
     }
 }
