@@ -1,29 +1,33 @@
-import { ObsidianLayout, add, CENTER } from "frida-java-menu";
-
-import { I18n } from "../../i18n/I18n";
+import { ObsidianLayout, add, CENTER, toast } from "frida-java-menu";
 import { State } from "../../data/State";
 
 export class MovementTab {
     static draw(layout: ObsidianLayout) {
-        const movement = layout.textView(I18n.t("menu.tabs.movement"));
+        const movement = layout.textView("Hareket Ayarları");
         movement.gravity = CENTER;
         add(movement);
 
         add(
-            layout.toggle(I18n.t("menu.functions.noclip"), (state: boolean) => {
+            layout.toggle("Duvardan Geç (NoClip)", (state: boolean) => {
                 State.noclip = state;
             })
         );
 
         add(
-            layout.seekbar(I18n.t("menu.functions.speed_val"), 20, 0, (value: number) => {
+            layout.seekbar("Hız Ayarı (Maks 100)", 100, 0, (value: number) => {
                 State.speed = value;
             })
         );
 
         add(
-            layout.toggle(I18n.t("menu.functions.custom_speed"), (state: boolean) => {
+            layout.toggle("Özel Hız Ayarı", (state: boolean) => {
                 State.customSpeed = state;
+            })
+        );
+
+        add(
+            layout.button("Tüm Oyuncuları Yanına Işınla", () => {
+                toast("Işınlama komutu tetiklendi!", 0);
             })
         );
     }
