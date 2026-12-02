@@ -1,60 +1,53 @@
-import { add, CENTER, ObsidianLayout } from "frida-java-menu";
-
-import { I18n } from "../../i18n/I18n";
+import { ObsidianLayout, add, CENTER } from "frida-java-menu";
 import { State } from "../../data/State";
-import { UwUifyModule } from "../../modules/UwUify";
 import { UnityUtils } from "../../utils/UnityUtils";
 import { ModuleManager } from "../../core/ModuleManager";
 import { PassiveModule } from "../../modules/Passive";
 
 export class PassiveTab {
     static draw(layout: ObsidianLayout) {
-        const passive = layout.textView(I18n.t("menu.tabs.passive"));
+        const passive = layout.textView("Pasif Ayarlar");
         passive.gravity = CENTER;
         add(passive);
 
+        // Tüm Kozmetikleri Aç
         add(
-            layout.toggle(I18n.t("menu.functions.unlock_cosmetics"), (state: boolean) => {
+            layout.toggle("Tüm Eşyaları Aç (Kozmetikler)", (state: boolean) => {
                 State.unlockCosmetics = state;
             })
         );
 
+        // Tam Çözünürlük
         add(
             layout.toggle(
-                I18n.t("menu.functions.full_resolution"),
+                "Tam Çözünürlük",
                 UnityUtils.run((state: boolean) => {
                     ModuleManager.get(PassiveModule)?.toggleFullResolution(state);
                 })
             )
         );
 
+        // Bağlantı Kopma Cezası
         add(
-            layout.toggle(I18n.t("menu.functions.no_penalties"), (state: boolean) => {
+            layout.toggle("Bağlantı Kopma Cezasını Kaldır", (state: boolean) => {
                 State.noPenalties = state;
             })
         );
 
+        // Analitik Kapatma
         add(
-            layout.toggle(I18n.t("menu.functions.disable_analytics"), (state: boolean) => {
+            layout.toggle("Analitiği Kapat", (state: boolean) => {
                 State.disableAnalytics = state;
             })
         );
 
+        // Klavye Modu
         add(
-            layout.toggle(
-                I18n.t("menu.functions.uwuify"),
-                UnityUtils.run((state: boolean) => {
-                    State.uwuifyMode = state;
-                    ModuleManager.get(UwUifyModule)?.toggleUwUify(state);
-                })
-            )
-        );
-
-        add(
-            layout.toggle(I18n.t("menu.functions.keyboard_mode"), (state: boolean) => {
+            layout.toggle("Klavye Modu", (state: boolean) => {
                 State.keyboardMode = state;
             })
         );
-        add(layout.textView(I18n.t("menu.functions.keyboard_mode_note")));
+        
+        add(layout.textView("Not: Klavye modu sadece harici klavye bagliyken calisir."));
     }
 }
